@@ -7,6 +7,7 @@ using BattleTech.Rendering;
 using BattleTech.UI;
 using CustomUnits;
 using HBS;
+using Localize;
 using StrategicOperations.Framework;
 using UnityEngine;
 
@@ -371,9 +372,14 @@ namespace StrategicOperations.Patches
                         for (var index = 0; index < unitsCarried.Count; index++)
                         {
                             var unit = unitsCarried[index];
-                            var IFF = "ENEMY";
-                            if (unit.team.IsFriendly(SelectedActor.team)) IFF = "FRIENDLY";
-                            unitsCarriedDesc += $"{index + 1}: {IFF} {unit.DisplayName}\n\n";
+                            if (unit.team.IsFriendly(SelectedActor.team))
+                            {
+                                unitsCarriedDesc += Strings.T("{0}: FRIENDLY {1}\n\n", index + 1, unit.DisplayName);
+                            }
+                            else
+                            {
+                                unitsCarriedDesc += Strings.T("{0}: ENEMY {1}\n\n", index + 1, unit.DisplayName);
+                            }
                         }
 
                         var popup = GenericPopupBuilder

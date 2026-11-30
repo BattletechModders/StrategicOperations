@@ -6,6 +6,7 @@ using BattleTech.Save;
 using BattleTech.UI;
 using CustAmmoCategories;
 using IRBTModUtils.Logging;
+using Localize;
 using Newtonsoft.Json;
 using StrategicOperations.Framework;
 
@@ -24,7 +25,8 @@ namespace StrategicOperations.Patches
                 foreach (var cmdUse in ModState.CommandUses)
                 {
                     if (cmdUse.TotalCost <= 0) continue;
-                    var cmdUseCost = $"Command Ability Costs for {cmdUse.CommandName}: {cmdUse.UnitName}: {cmdUse.UseCount} Uses x {cmdUse.UseCostAdjusted} ea. = ¢-{cmdUse.TotalCost}";
+                    var cmdUseCost = Strings.T("Command Ability Costs for {0}: {1}: {2} Uses x {3} ea. = ¢-{4}",
+                        Strings.T(cmdUse.CommandName), cmdUse.UnitName, cmdUse.UseCount, cmdUse.UseCostAdjusted, cmdUse.TotalCost);
 
                     var cmdUseCostResult = new MissionObjectiveResult($"{cmdUseCost}", Guid.NewGuid().ToString(), false, true, ObjectiveStatus.Ignored, false);
                     __instance.AddObjective(cmdUseCostResult);
